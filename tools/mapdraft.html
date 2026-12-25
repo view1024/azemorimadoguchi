@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>
+@font-face{font-family:Dot;src:url(../assets/DotGothic16.ttf)}
+body{margin:0;background:#1f3a28;font-family:Dot,sans-serif}
+#wrap{position:relative;width:688px;margin:0 auto}
+canvas{image-rendering:pixelated;width:688px;display:block}
+.l{position:absolute;transform:translate(-50%,-50%);font-size:13px;background:#f3eee0;color:#24251f;padding:1px 5px;white-space:nowrap;box-shadow:0 0 0 2px #24251f}
+.l.real{background:#24251f;color:#f3eee0;box-shadow:0 0 0 2px #f3eee0}
+.l.p{background:#f0c060;min-width:16px;text-align:center}
+.edge{position:absolute;font-size:13px;color:#f3eee0;text-shadow:2px 2px 0 #24251f;white-space:nowrap}
+</style></head><body><div id="wrap"><canvas id="cv"></canvas></div>
+<script src="../src/pixel.js"></script><script src="../src/map2d.js"></script>
+<script>
+const M = MAP2D, S = 2, wrap = document.getElementById('wrap');
+const season = new URLSearchParams(location.search).get('s') || 'summer';
+const grass = {1:30,2:45,3:40,4:15,5:30,6:60,7:45,8:15,9:55,10:65,11:90,12:35};
+const cv = M.draw({ season, grass, contract: {5: true}, tracks: [11] });
+const out = document.getElementById('cv'); out.width = cv.width; out.height = cv.height; out.getContext('2d').drawImage(cv, 0, 0);
+const NAMES = { home: '実家', shop: 'お好み焼き屋', houses0: '入口の家々', pond: 'ため池', shrine: '神社', barn: '営農組合の倉庫', houses1: '中ほどの家々', senpai: '先輩の家', youngh: '移住者の家', stream: '沢', houses2: '奥の家々', pass: '峠道' };
+const lab = (x, y, t, cls) => { const d = document.createElement('div'); d.className = 'l ' + (cls || ''); d.textContent = t; d.style.left = x * M.T * S + 'px'; d.style.top = y * M.T * S + 'px'; wrap.appendChild(d); };
+for (const [id, p] of Object.entries(M.PLACES)) lab(p.x, p.y + (id === 'oozora' ? 0 : p.real ? 1.3 : 1.2), p.name || NAMES[id], p.real ? 'real' : '');
+for (const pid of Object.keys(M.PARCELS)) { const c = M.parcelCenter(pid); lab(c.x, c.y, pid, 'p'); }
+const edge = (x, y, t, al) => { const d = document.createElement('div'); d.className = 'edge'; d.textContent = t; d.style.top = y * M.T * S + 'px'; if (al === 'right') d.style.right = (M.COLS - x) * M.T * S + 'px'; else d.style.left = x * M.T * S + 'px'; wrap.appendChild(d); };
+for (const e of M.EDGES) edge(e.x, e.y, e.text, e.align);
+for (const l of M.LABELS) edge(Math.max(0.3, l.x - 2.5), l.y, l.text);
+</script></body></html>

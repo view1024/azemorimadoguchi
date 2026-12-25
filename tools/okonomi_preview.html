@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><body style="margin:0;background:#222;display:flex;flex-wrap:wrap;gap:6px">
+<script src="../src/okonomi.js"></script>
+<script>
+for (const [st, menu] of [[11,'soba'],[11,'negi'],[11,'ika'],[11,'udon'],[0,'soba'],[2,'soba'],[4,'soba'],[5,'soba'],[6,'soba'],[7,'soba'],[8,'soba'],[10,'soba']]) {
+  const c = document.createElement('canvas'); c.width = OKONOMI.W; c.height = OKONOMI.H;
+  c.style.width = (OKONOMI.W * (st === 11 && menu==='soba' ? 4 : 2)) + 'px'; c.style.imageRendering = 'pixelated';
+  OKONOMI.draw(c.getContext('2d'), { step: st, menu, t: 0.3 }); document.body.appendChild(c);
+}
+</script></body></html>

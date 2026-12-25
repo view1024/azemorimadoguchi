@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>body{margin:0;background:#101418;color:#e8e4d8;font:12px sans-serif}canvas{image-rendering:pixelated;margin:4px}div{display:inline-block;text-align:center;vertical-align:top}</style></head><body>
+<script>window.PIX={u32:h=>0,canvas:(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c}};</script>
+<script src="../../src/map2d.js"></script><script src="sfc.js"></script><script src="faces.js"></script><script src="scenes.js"></script>
+<script>
+window.onerror=(m)=>{document.body.append('ERR '+m)};
+const add=(B,s,label)=>{const d=document.createElement('div');const c=B.toCanvas();c.style.width=(B.w*s)+'px';d.appendChild(c);d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(label));document.body.appendChild(d);};
+const h=location.hash.slice(1).split('/');
+if(h[0]==='p'){add(SCENES.paddyScene(h[1],h[2]),Number(h[3]||3),h.join(' '));}
+if(h[0]==='f'){add(SCENES.fieldScene(h[1],h[2]),Number(h[3]||3),h.join(' '));}
+if(h[0]==='misc'){add(SCENES.phoneNight(),2,'電話の夜');add(SCENES.coopPhoto('senpai','summer'),2,'写真');}
+if(h[0]==='mow'){for(const k of ['mud','grass','hard','vine','crop','cut','stone'])add(SCENES.tile(k,3),4,k);for(const k of ['frog','kiji','snake','boar'])add(SCENES.critter(k),5,k);}
+</script></body></html>

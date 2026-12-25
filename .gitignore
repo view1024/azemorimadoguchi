@@ -1,0 +1,10 @@
+shots/
+legacy/
+assets/ref/
+dist/小谷の夏休み.html
+dist/art_gallery.html
+dist/.chars.txt
+dist/.font.b64
+__pycache__/
+node_modules/
+.DS_Store

@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>小谷の夏休み ドット絵見本帳</title>
+<style>body{margin:0;background:#101418;color:#e8e4d8;font-family:sans-serif}canvas{image-rendering:pixelated;display:block}.sec{padding:16px}</style></head><body>
+<script>window.onerror=(m)=>document.body.append('ERR '+m);window.PIX={u32:h=>0,canvas:(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c}};</script>
+<script src="../../src/map2d.js"></script><script src="sfc.js"></script><script src="faces.js"></script>
+<div class="sec" id="out"></div>
+<script>
+const out=document.getElementById('out');
+if (location.hash==='#faces') { for (const [k,sp] of Object.entries(SFC.CAST_SPEC)) { const d=document.createElement('div'); d.style.cssText='display:inline-block;margin:8px;text-align:center;font-size:12px'; const c=SFC.portrait(sp).toCanvas(); c.style.width='256px'; c.style.background='#c8b890'; d.appendChild(c); d.appendChild(document.createTextNode(sp.name)); out.appendChild(d);} } else for (const sea of (location.hash.slice(1)||'summer').split(',')) { const B=SFC.drawMap({season:sea, state:{1:'ok',2:'ask',3:'contract',7:'yamaba'}, grass:{1:20,2:50,3:10,4:70,5:40,6:85,7:60,8:20,9:90,10:50,11:65,12:75}}); const c=B.toCanvas(); c.style.width=(B.w*(window.SCALE||1))+'px'; out.appendChild(c); }
+</script></body></html>

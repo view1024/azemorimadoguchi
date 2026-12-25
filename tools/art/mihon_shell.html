@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小谷の夏休み ドット絵見本帳</title>
+<style>
+:root{--bg:#14110f;--card:#1e1a17;--line:#3a322b;--ink:#efe6d6;--sub:#b3a692;--acc:#e8a050;--acc2:#7fb551}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{padding:28px 18px 14px;max-width:980px;margin:auto}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:.04em}h1 small{display:block;font-size:12px;color:var(--acc);letter-spacing:.2em;font-weight:600;margin-bottom:6px}
+.lead{color:var(--sub);font-size:13.5px;margin:6px 0 0}
+nav{position:sticky;top:0;z-index:5;background:rgba(20,17,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:980px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+section{max-width:980px;margin:auto;padding:22px 14px 8px}
+h2{font-size:17px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}h2 .no{font-size:12px;color:var(--acc);font-weight:700;letter-spacing:.1em}
+.note{color:var(--sub);font-size:13px;margin:0 0 12px}h3.sub{font-size:14px;margin:18px 0 8px;color:var(--acc2);letter-spacing:.05em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block;max-width:100%;height:auto;border-radius:6px}
+.cap{font-size:12.5px;color:var(--sub);margin-top:6px}.cap b{color:var(--ink);font-weight:600}
+.tabs{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:13px;color:var(--ink);background:#2a241f;border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1b130b;font-weight:700}
+.scroll{overflow:auto;border-radius:8px;border:1px solid var(--line);max-height:72vh;background:#0c0b0a;-webkit-overflow-scrolling:touch}
+.scroll canvas{max-width:none;border-radius:0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.face{background:linear-gradient(#d9c9a0,#c8b48a);border-radius:10px;padding:8px 8px 4px}
+.face .cap{color:#3a2c1c}.face .cap b{color:#1c140c}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--sub);margin-top:8px}.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+ol.ask{margin:0;padding-left:20px}ol.ask li{margin:0 0 8px}
+.pts{font-size:12.5px;color:var(--sub);margin:6px 0 0;padding-left:18px}
+footer{max-width:980px;margin:auto;padding:16px 14px 40px;color:var(--sub);font-size:12px}
+.busy{color:var(--sub);font-size:13px;padding:30px;text-align:center}
+</style></head><body>
+<header>
+<h1><small>DOT ART SAMPLE BOOK</small>小谷の夏休み ドット絵見本帳</h1>
+<p class="lead">ゲームへ組み込む前の確認用です。スーパーファミコン最終盤の作品（光源を一方向にそろえた陰影、素材ごとの色の段、ディザの使い分け、暗い側だけ締める輪郭）を目安に描き直しました。ここで決まった描き方を、地図・人物・場所の絵・電話の夜・草刈りの場面へ広げます。</p>
+</header>
+<nav><div class="in"><a href="#map">① 地図</a><a href="#cast">② 人物</a><a href="#place">③ 場所の絵</a><a href="#phone">④ 電話の夜</a><a href="#photo">⑤ 写真</a><a href="#mow">⑥ 草刈り</a><a href="#ask">確認のお願い</a></div></nav>
+
+<section id="map">
+<h2><span class="no">01</span>小谷の地図</h2>
+<p class="note">いただいた地図の形をそのまま使い、1マスを4画素で描いています。森は木を一本ずつ、田は株の列とあぜ、道は舗装（白線つき）と細いあぜ道を描き分けました。指で動かして細部を見られます。</p>
+<div class="card">
+<div class="tabs" id="seaTabs"><button data-s="summer" aria-pressed="true">夏（お盆）</button><button data-s="spring">春（田植え）</button><button data-s="autumn">秋</button><button data-s="winter">冬（年末年始）</button></div>
+<div class="tabs" id="zoomTabs"><button data-z="fit" aria-pressed="true">全体</button><button data-z="1">等倍</button><button data-z="2">2倍</button></div>
+<div class="scroll" id="mapBox"><div class="busy">地図を描いています…</div></div>
+<div class="legend"><span><i style="background:#acd268"></i>刈れる田（緑の縁）</span><span><i style="background:repeating-linear-gradient(90deg,#eaa46a 0 4px,transparent 4px 7px)"></i>頼めば刈れる田（橙の点線）</span><span><i style="background:#f3e6a0"></i>契約した田（金の太い縁）</span><span><i style="background:#e86034"></i>山場の田（赤い縁）</span></div>
+<ul class="pts"><li>田の荒れ具合も描き分けています（見本では区画ごとに草の伸びを変えています。株が混じる→穂や花が出る→若木が生える）。</li><li>実在の名前は描いていません（学校・駅・神社・公民館・お好み焼き屋・ホームセンターは形だけ）。</li><li>屋根は石州瓦（赤）といぶし瓦（黒）を混ぜ、実家は蔵と柿の木つき。</li></ul>
+</div>
+</section>
+
+<section id="cast">
+<h2><span class="no">02</span>人物の顔</h2>
+<p class="note">64×80画素の胸像に大きくしました。顔は丸みに沿って光と影を付け、目は白目・瞳・光・二重の線、鼻は鼻すじの光と小鼻の影まで描いています。髪は束の流れとつやの輪、服はえり・ポケット・しわ・縫い目まで。年配の人は細い目、目じりと額のしわ、ほうれい線で年齢を出しています。</p>
+<div class="card"><div class="grid" id="faces"></div></div>
+</section>
+
+<section id="place">
+<h2><span class="no">03</span>場所の絵</h2>
+<p class="note">256×160画素。石垣の上の母屋と蔵、柿の木、農道、コンクリートの用水路、電柱と電線、軽トラ、案山子、あぜの花まで描いています。手前の稲は一株ずつ葉を描きました。</p>
+<h3 class="sub">季節（手入れした田）</h3>
+<div class="grid2" id="places"></div>
+<h3 class="sub">荒れ具合（夏）</h3>
+<p class="note">手入れ済み → 少し荒れ（稲の間にヒエ、あぜの草が伸びる）→ 荒れ（セイタカアワダチソウとヒメジョオン、クズが電柱をのぼる、用水路に泥）→ 耕作放棄（若木、竹の侵入、錆びた小屋、倒れかけた電気柵）。</p>
+<div class="grid2" id="wilds"></div>
+<h3 class="sub">荒れた田の季節</h3>
+<div class="grid2" id="wildSea"></div>
+<h3 class="sub">畑</h3>
+<div class="grid2" id="fields"></div>
+</section>
+
+<section id="phone">
+<h2><span class="no">04</span>電話の夜</h2>
+<p class="note">埼玉の部屋。窓の外は街の灯、机の上の電話には小谷の地図が映ります。</p>
+<div class="card" id="phoneBox"></div>
+</section>
+
+<section id="photo">
+<h2><span class="no">05</span>協力者の写真</h2>
+<p class="note">場面の絵と同じ描き方で、白い縁と日付を入れた記念写真。いただいた写真は、これまでどおりタイトル画面に使います。</p>
+<div class="card" id="photoBox"></div>
+</section>
+
+<section id="mow">
+<h2><span class="no">06</span>草刈りの場面の部品</h2>
+<p class="note">上から見た32×32画素の地面と、草むらから出てくる生き物です。</p>
+<div class="card"><div class="grid" id="tiles"></div></div>
+<div class="card"><div class="grid" id="critters"></div></div>
+</section>
+
+<section id="ask">
+<h2><span class="no">確認</span>確認のお願い</h2>
+<div class="card"><ol class="ask">
+<li><b>描き込みの量</b>：このくらいの細かさでよいか、もっと描き込むか、少し整理するか。</li>
+<li><b>地図の道</b>：いただいた地図の道をすべて描いています。細いあぜ道を減らして見やすくするか、このままにするか。</li>
+<li><b>人物</b>：顔の大きさと描き込みの量はこのくらいでよいか。年齢や雰囲気を直したい人物がいれば。</li>
+<li><b>色の数</b>：ゲームの今の58色から、素材ごとの色の段に広げてよいか（1つの場面は256色以内。スーパーファミコンが一度に出せる色数の範囲です）。</li>
+</ol></div>
+</section>
+<footer>この見本帳はゲームとは別のファイルです。決まった描き方を、承認後にゲームへ組み込みます。</footer>
+
+<script>window.PIX={u32:h=>0,canvas:(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c}};</script>
+<script>/*MAP2D*/</script>
+<script>/*SFC*/</script>
+<script>/*FACES*/</script>
+<script>/*SCENES*/</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const cv=(B,scale)=>{const c=B.toCanvas();c.style.width=(B.w*scale)+'px';return c;};
+const fig=(B,scale,label,sub,cls)=>{const d=document.createElement('div');if(cls)d.className=cls;d.appendChild(cv(B,scale));const p=document.createElement('div');p.className='cap';p.innerHTML='<b>'+label+'</b>'+(sub?'<br>'+sub:'');d.appendChild(p);return d;};
+// 人物
+const MARK={father:'麦わら帽子・白いあごひげ・作業着',coop:'記章つきの作業帽・眼鏡・太い眉',senpai:'首にタオル・無精ひげ・Tシャツ',young:'豆しぼりの手ぬぐい・笑顔',shopkeeper:'三角巾・白い前掛け',priest:'烏帽子・白衣と浅葱の上衣',clerk:'肩までの髪・店の緑のエプロンと名札',me:'帽子なし・紺のポロシャツ',ownerOld:'年配の持ち主の例（カーディガン）',ownerHeir:'相続した持ち主の例（町の服・眼鏡）'};
+for(const [k,sp] of Object.entries(SFC.CAST_SPEC))$('#faces').appendChild(fig(SFC.portrait(sp),3,sp.name,MARK[k]||'','face'));
+// 場所の絵
+const card=(B,s,l,n)=>{const d=fig(B,s,l,n);d.className='card';return d;};
+const PL=[['summer','夏（お盆）','稲が伸びた田と案山子。用水路に水が流れる'],['gw','春（田植え）','水を張った田に苗の列。水面に空が映る'],['autumn','秋','実った稲、はさがけ、あぜの彼岸花、アキアカネ'],['winter','冬（年末年始）','切り株の田と残雪。家に灯り']];
+for(const [s,l,n] of PL)$('#places').appendChild(card(SCENES.paddyScene(s,'kept'),2,l,n));
+const WL=[['kept','手入れ済み','草刈りが行き届いた田'],['light','少し荒れ','1年ほど手が回らない。稲の間にヒエ'],['wild','荒れ','数年放置。背の高い草とクズ'],['abandoned','耕作放棄','10年近く。若木と竹が入りこむ']];
+for(const [k,l,n] of WL)$('#wilds').appendChild(card(SCENES.paddyScene('summer',k),2,l,n));
+const WS=[['autumn','wild','荒れ（秋）','セイタカアワダチソウの黄色とススキの穂'],['winter','wild','荒れ（冬）','立ち枯れた草に雪'],['gw','wild','荒れ（春）','水が張られず、若い草と去年の枯れ茎'],['autumn','abandoned','耕作放棄（秋）','色づいた若木と竹']];
+for(const [s,k,l,n] of WS)$('#wildSea').appendChild(card(SCENES.paddyScene(s,k),2,l,n));
+$('#fields').appendChild(card(SCENES.fieldScene('summer','kept'),2,'畑（夏）','畝の列とナス、支柱'));
+$('#fields').appendChild(card(SCENES.fieldScene('summer','wild'),2,'畑（荒れ）','草に埋もれた支柱と、破れた黒いマルチ'));
+$('#fields').appendChild(card(SCENES.fieldScene('winter','kept'),2,'畑（冬）','大根の葉'));
+// 草刈り
+const T=[['mud','ぬかるみ','水たまりが光る'],['grass','ふつうの草',''],['hard','硬い草','茎が太く、刈るのに時間がかかる'],['vine','つる草','刃に巻きつく（夏だけ）'],['crop','稲の株','刈ってはいけない'],['cut','刈ったあと','倒れた草'],['stone','隠れた石',''],['wild','背の高い草むら','荒れた田。セイタカアワダチソウ'],['kuzu','クズ','葉が覆い、紫の花が咲く']];
+for(const [k,l,n] of T)$('#tiles').appendChild(fig(SCENES.tile(k,3),4,l,n));
+const CR=[['frog','カエル',''],['kiji','キジ','赤い顔と長い尾'],['snake','ヘビ',''],['boar','イノシシ','寝床から飛び出す']];
+for(const [k,l,n] of CR)$('#critters').appendChild(fig(SCENES.critter(k),4,l,n));
+// 電話の夜と写真は地図ができてから（地図の絵を使うため）
+const maps={};let sea='summer',zoom='fit';
+function showMap(){const box=$('#mapBox');box.innerHTML='';const B=maps[sea];const c=B.toCanvas();
+  if(zoom==='fit'){c.style.width='100%';c.style.maxWidth='100%';}else{c.style.width=(B.w*(+zoom)/(window.devicePixelRatio||1))+'px';}
+  box.appendChild(c);if(zoom!=='fit'){box.scrollLeft=(c.offsetWidth-box.clientWidth)*0.45;box.scrollTop=(c.offsetHeight-box.clientHeight)*0.3;}}
+function getMap(s){return maps[s]||(maps[s]=SFC.drawMap({season:s,state:{1:'ok',2:'ask',3:'contract',7:'yamaba'},grass:{1:20,2:50,3:10,4:70,5:40,6:85,7:60,8:20,9:90,10:50,11:65,12:75}}));}
+document.querySelectorAll('#seaTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#seaTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));sea=b.dataset.s;$('#mapBox').innerHTML='<div class="busy">地図を描いています…</div>';setTimeout(()=>{getMap(sea);showMap();},30);});
+document.querySelectorAll('#zoomTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#zoomTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));zoom=b.dataset.z;showMap();});
+setTimeout(()=>{getMap('summer');showMap();
+  $('#phoneBox').appendChild(fig(SCENES.phoneNight(),3,'電話の夜','電話の画面は、小谷の地図を縮めたもの'));
+  $('#photoBox').appendChild(fig(SCENES.coopPhoto('senpai','summer'),3,'先輩と','刈り終えた田の前で'));},30);
+})();
+</script>
+</body></html>
