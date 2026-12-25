@@ -7,7 +7,9 @@
 
 ## 遊び方
 
-`dist/index.html` をブラウザで開くだけで遊べます（通信なし・保存はブラウザの中）。
+`index.html`（`dist/index.html` と同じもの）をブラウザで開くだけで遊べます（通信なし・保存はブラウザの中）。
+
+GitHub Pages で公開する場合は、リポジトリの Settings → Pages で「Deploy from a branch」、ブランチ `main`、フォルダ `/ (root)` を選びます。
 
 ## 中身
 

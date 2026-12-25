@@ -17,5 +17,6 @@ execFileSync('python3', [path.join(__dirname, 'tools', 'font.py'), txt, path.joi
 html = html.replace('/*FONT*/', () => fs.readFileSync(b64, 'utf8'));
 fs.unlinkSync(txt); fs.unlinkSync(b64);
 fs.writeFileSync(path.join(__dirname, 'dist', 'index.html'), html);
+fs.writeFileSync(path.join(__dirname, 'index.html'), html);   // GitHub Pages（main の / から公開）用に、いちばん上にも置く
 fs.writeFileSync(path.join(__dirname, 'dist', '小谷の夏休み.html'), html);
 console.log('built', (html.length / 1024).toFixed(1), 'KB');
